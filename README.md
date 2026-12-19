@@ -1,3 +1,10 @@
+![Marketing Squad Skills, 13 marketing specialists for your AI agent](assets/banner.png)
+
+[![license MIT](https://img.shields.io/badge/license-MIT-0065FF)](LICENSE)
+[![validate passing](https://github.com/varela2926/marketing-squad-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/varela2926/marketing-squad-skills/actions/workflows/validate.yml)
+[![release v0.2.0](https://img.shields.io/badge/release-v0.2.0-003399)](https://github.com/varela2926/marketing-squad-skills/releases/tag/v0.2.0)
+[![skills 20](https://img.shields.io/badge/skills-20-0065FF)](#the-13-skills)
+
 # Marketing Squad
 
 **Marketing Squad Skills: 13 marketing specialists for your AI agent.**
