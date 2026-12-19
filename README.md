@@ -5,6 +5,8 @@
 [![release v0.2.0](https://img.shields.io/badge/release-v0.2.0-003399)](https://github.com/varela2926/marketing-squad-skills/releases/tag/v0.2.0)
 [![skills 20](https://img.shields.io/badge/skills-20-0065FF)](#the-13-skills)
 
+**English** · [Português](README.pt-BR.md) · [Español](README.es.md)
+
 # Marketing Squad
 
 **Marketing Squad Skills: 13 marketing specialists for your AI agent.**
@@ -18,8 +20,6 @@ a single precision core and a context economy pack, so the agent loads only
 what the task needs and never loses the thread of the project.
 
 Maintained by Alexandre Varela. Licensed under MIT.
-
-[Leia em português](README.pt-BR.md)
 
 ## Why this exists
 
