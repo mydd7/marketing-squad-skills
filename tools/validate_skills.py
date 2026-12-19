@@ -8,6 +8,8 @@ Checks, per skill:
 4. No placeholder text and no em dash, per project style rules.
 5. skill.yaml name matches the folder name.
 
+Also checks that relative links in README files point to files that exist.
+
 Exits non-zero and prints every failure found.
 """
 import pathlib
@@ -19,6 +21,9 @@ SKILLS = ROOT / "skills"
 # Note: [PENDENTE: ...] markers are part of the method itself, the way skills
 # flag missing real data, so they are not placeholders here.
 PLACEHOLDERS = ["TODO:", "FIXME:", "Lorem ipsum"]
+MARKDOWN_LINK = re.compile(r"\[[^\]]*\]\(([^)\s]+)(?:\s+\"[^\"]*\")?\)")
+EXTERNAL_LINK_PREFIXES = ("http://", "https://", "mailto:", "tel:", "#")
+FENCED_CODE = re.compile(r"^```.*?^```", re.S | re.M)
 
 
 def check_skill(folder: pathlib.Path) -> list:
@@ -55,6 +60,19 @@ def check_skill(folder: pathlib.Path) -> list:
     return problems
 
 
+def check_readme_links(readme: pathlib.Path) -> list:
+    problems = []
+    text = FENCED_CODE.sub("", readme.read_text(encoding="utf-8"))
+    label = readme.relative_to(ROOT)
+    for target in MARKDOWN_LINK.findall(text):
+        if target.startswith(EXTERNAL_LINK_PREFIXES):
+            continue
+        path = target.split("#", 1)[0].split("?", 1)[0]
+        if path and not (readme.parent / path).exists():
+            problems.append(f"{label}: broken link {target}")
+    return problems
+
+
 def main() -> int:
     folders = sorted(p for p in SKILLS.iterdir() if p.is_dir())
     if not folders:
@@ -63,6 +81,9 @@ def main() -> int:
     problems = []
     for folder in folders:
         problems.extend(check_skill(folder))
+    for readme in sorted(ROOT.rglob("README*.md")):
+        if ".git" not in readme.parts:
+            problems.extend(check_readme_links(readme))
     if problems:
         print(f"FAILED, {len(problems)} problem(s):")
         for problem in problems:
