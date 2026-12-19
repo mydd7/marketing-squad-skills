@@ -1,9 +1,8 @@
 # Changelog
 
-## v0.2.0, not released yet
+## v0.2.0, 2026-12-19
 
-Structure redesign, prepared locally and pending maintainer approval to
-publish:
+Structure redesign:
 
 1. Manager skill `squad-router`: reads metadata, picks skills by name,
    anticipates next steps with human approval and keeps project state in
