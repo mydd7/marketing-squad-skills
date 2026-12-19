@@ -1,0 +1,5 @@
+name: "context-budget"
+title: "Context Budget: orçamento declarado antes de gastar"
+description: "Orçamento de contexto por tarefa: antes de começar, declarar o que vai carregar, custo estimado em tokens, teto dá tarefa e o que fica de fora, e conferir no fim. Use em tarefa grande, projeto retomado, várias skills juntas ou quando a conversa estiver pesada e cara."
+category: "Work and knowledge"
+include_in_prompt: false

@@ -5,8 +5,10 @@
 Open source marketing skills for AI agents, written in Brazilian Portuguese with
 native market adaptation for Brazil, the United States, the United Kingdom, Latin
 America and Spain. Each skill is a complete working method: when to use it, the
-rules that always apply, the inputs to ask for, the step by step method, the
-deliverables and the list of what never to promise.
+inputs to ask for, the step by step method, the deliverables and the list of
+what never to promise. Version 0.2 adds a manager that coordinates the team,
+a single precision core and a context economy pack, so the agent loads only
+what the task needs and never loses the thread of the project.
 
 Maintained by Alexandre Varela. Licensed under MIT.
 
@@ -38,17 +40,45 @@ need the output to be safe to act on.
 | [automacao-marketing](skills/automacao-marketing/SKILL.md) | Marketing automation | Trigger, condition, action and human approval |
 | [gestao-projetos-agencia](skills/gestao-projetos-agencia/SKILL.md) | Project operations | Tasks, deadlines, approvals and delivery without chaos |
 
-Each skill folder contains `SKILL.md` (the method), `skill.yaml` (metadata) and
-`teste-simulado.md` (a worked simulated test with a fictional business, showing
-the expected output shape and the checks applied).
+Each skill folder contains `SKILL.md` (the method), `skill.yaml` (metadata the
+manager reads) and `examples/teste-simulado.md` (a worked simulated test with
+a fictional business, loaded only when an example is asked for).
+
+## The manager, the precision core and context economy
+
+1. **Manager:** [squad-router](skills/squad-router/SKILL.md) reads only skill
+   metadata, picks the skills for the task by name, anticipates next steps,
+   prepares complete work for approval and keeps project state in `.squad/`
+   markdown files that survive across conversations and agents.
+2. **Precision core:** [core/precisao.md](core/precisao.md) holds the 7 rules
+   that apply to every delivery, in one file: human approval, no promised
+   results, numbers only with a source, your brief wins over defaults without
+   beating safety, no invented account access, minimum third party data and
+   fact, hypothesis and opinion kept apart.
+3. **Context economy:** `context-economy`, `context-compression` and
+   `token-economy-output`, plus new `context-budget`, `session-handoff` and
+   `example-on-demand`. Economy never cuts verification, proof, safety or
+   quality, and never compresses client copy.
+
+## Compatibility
+
+One source of truth, thin pointers per tool. `AGENTS.md` runs the manager,
+`CLAUDE.md` imports it for Claude Code, `plugin.json` packages the project
+for ChatGPT and Codex, and the open Agent Skills format covers Grok,
+Antigravity, Copilot and compatible agents. Step by step installation per
+tool, with the honest limit of web chat without file access, is in
+[docs/compatibilidade.md](docs/compatibilidade.md) (Portuguese).
 
 ## How to use
 
-1. Copy the skill folders you want into your agent skills directory.
-2. Ask your agent for the task in plain words, for example: "Build my positioning
-   and a 30 day plan. I have no clients or testimonials yet."
-3. The agent follows the skill method, marks hypotheses where proof is missing,
-   and prepares the work for your approval before anything goes out.
+1. Install for your tool following [docs/compatibilidade.md](docs/compatibilidade.md),
+   or copy the skill folders you want into your agent skills directory.
+2. Start with the manager: ask for the task in plain words, for example:
+   "Build my positioning and a 30 day plan. I have no clients or testimonials yet."
+3. The manager picks the skills, follows the method, marks hypotheses where
+   proof is missing, and prepares the work for your approval before anything
+   goes out. Project state lives in `.squad/` markdown, templates included in
+   the squad-router skill.
 
 See [docs/how-to-use.md](docs/how-to-use.md) for details and
 [docs/como-usar.md](docs/como-usar.md) for the Portuguese version.
@@ -61,8 +91,9 @@ Run the validator before opening a pull request:
 python3 tools/validate_skills.py
 ```
 
-It checks that every skill has matching metadata, a complete method, no
-placeholder text and no formatting that breaks the project style rules.
+It checks frontmatter against the open standard, token budget per skill,
+duplicated precision rules outside the core, broken internal links, the
+AGENTS.md size limit and plugin.json validity.
 
 ## Contributing
 

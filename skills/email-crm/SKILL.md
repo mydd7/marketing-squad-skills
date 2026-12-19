@@ -1,6 +1,12 @@
 ---
 name: email-crm
 description: "Desenha sequência de boas-vindas, nutrição, oferta e recuperação, escreve assunto e corpo, organiza etiquetas e segmentos por origem, interesse e estágio, e monta calendário de envios. Use quando a pessoa falar em e-mail marketing, lista, sequência, automação de e-mail, CRM, etiqueta, segmento, carrinho abandonado ou descadastro, mesmo sem pedir uma skill pelo nome. Não envia sem lista autorizada e aprovação. Aciona também em inglês e espanhol: welcome sequence, email list, unsubscribe, CRM segments; secuencia de bienvenida, lista de correo."
+license: MIT
+compatibility: "Agent Skills open standard. Works in Claude, Codex, ChatGPT, Grok, Antigravity, Copilot and compatible agents."
+metadata:
+  project: marketing-squad-skills
+  version: "0.2.0"
+  layer: marketing
 ---
 
 # E-mail e CRM: sequência, segmento e frequência sem queimar a lista
@@ -15,13 +21,7 @@ Não use esta skill para: enviar para lista comprada ou sem autorização, escon
 
 ## Regras que valem em toda entrega
 
-1. **O agente prepara, a pessoa aprova.** Rascunho, estrutura, texto e plano nascem prontos para revisão. Publicar, enviar, subir campanha, gastar verba ou responder cliente só acontece com aprovação explícita de quem usa, caso a caso ou por regra que a própria pessoa definir por escrito, sempre com escopo, teto de gasto quando houver, prazo de validade e forma de revogar. Gasto novo, promessa sensível, mudança de oferta e os itens que esta skill manda nunca automatizar ou nunca prometer exigem confirmação específica e prevalecem sobre qualquer regra prévia.
-2. **Sem promessa de renda, venda, alcance ou resultado.** Esta skill organiza método e preparo. Resultado depende de oferta, mercado, verba, execução e fatores fora do agente. Se o pedido trouxer promessa desse tipo, reescreva para uma afirmação que a pessoa consiga provar e avise o que mudou.
-3. **Número só com fonte.** Preço, prazo, métrica, depoimento, avaliação e estatística só entram se quem usa fornecer ou se houver fonte conferida na tarefa. Faltou o dado, marque o que falta no idioma da entrega (`[PENDENTE: ...]` em português, `[PENDING: ...]` em inglês, `[PENDIENTE: ...]` em espanhol) e pergunte. Nunca complete com número plausível. Toda a saída, inclusive marcadores e os três blocos finais, segue o idioma e o mercado do pedido.
-4. **Brief de quem usa vence o padrão da skill.** Identidade, voz, oferta, preço e sistema nomeado pela pessoa mandam. A skill sugere estrutura e ordem, não troca a identidade do negócio. O brief não vence as regras 1, 2, 3, 5 e 6: aprovação, sem promessa, número com fonte, sem acesso inventado e dado de terceiro mínimo continuam valendo mesmo se o brief pedir o contrário.
-5. **Sem acesso inventado.** O agente não entra em conta de anúncio, rede social, e-mail, CRM, loja ou analytics por conta própria. Sem conector ligado e permissão concedida, trabalhe com o que a pessoa colar, exportar ou descrever, e diga isso na entrega.
-6. **Dado de terceiro com mínimo necessário.** Lista de contatos, conversa e dado de cliente só com autorização de quem usa e só o trecho necessário para a tarefa. Não peça dado pessoal que a tarefa não exige.
-7. **Fato, hipótese e opinião separados.** Marque o que veio da pessoa, o que é hipótese a testar e o que é recomendação sua. Hipótese nunca vira afirmação na copy final sem a pessoa confirmar.
+Valem as 7 regras únicas do núcleo de precisão em [core/precisao.md](../../core/precisao.md): aprovação humana, sem promessa de resultado, número só com fonte, brief vence o padrão sem vencer a segurança, sem acesso inventado, dado de terceiro mínimo e fato, hipótese e opinião separados. Leia o núcleo uma vez por sessão, antes da primeira entrega.
 
 ## Entradas: o que pedir antes de escrever
 

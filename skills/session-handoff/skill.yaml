@@ -1,0 +1,5 @@
+name: "session-handoff"
+title: "Session Handoff: bastão passado sem perder o fio"
+description: "Passagem de bastão entre conversas, agentes e ferramentas com estado comprimido, decisões, pendências, prova e limites honestos, para o próximo agente continuar sem recomeçar. Use ao trocar de conversa, de agente ou de ferramenta, ao pausar projeto e ao retomar depois de dias."
+category: "Work and knowledge"
+include_in_prompt: false

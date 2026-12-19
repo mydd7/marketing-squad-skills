@@ -1,0 +1,5 @@
+name: "token-economy-output"
+title: "Token Economy Output: saída enxuta, copy intacta"
+description: "Saída interna enxuta e filtro de saída de ferramenta: relatório direto, log filtrado e brief curto, sem tocar na copy final do cliente. Use em brief, relatório interno, log e resultado de comando grande."
+category: "Work and knowledge"
+include_in_prompt: false

@@ -1,0 +1,8 @@
+---
+description: Marketing Squad Skills manager protocol, precision rules and context economy. Use for any marketing task in this project.
+alwaysApply: true
+---
+
+Read and follow AGENTS.md at the project root. It is the single source of
+truth. Skills live in skills/ in the open Agent Skills format. Load only
+the skills the squad-router selects for the task.

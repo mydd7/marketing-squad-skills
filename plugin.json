@@ -1,0 +1,30 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "marketing-squad-skills",
+  "version": "0.2.0",
+  "description": "13 marketing specialists for your AI agent, with a manager router, a single precision core and a context economy pack. Brazilian Portuguese methods with native market adaptation, real proof only and human approval first.",
+  "author": {
+    "name": "Alexandre Varela"
+  },
+  "repository": "https://github.com/varela2926/marketing-squad-skills",
+  "license": "MIT",
+  "keywords": [
+    "ai-agents",
+    "agent-skills",
+    "marketing",
+    "copywriting",
+    "seo",
+    "email-marketing",
+    "social-media",
+    "paid-media",
+    "cro",
+    "marketing-automation",
+    "context-economy",
+    "open-source"
+  ],
+  "extensions": {
+    "com.openai": {
+      "onboardingSkill": "./skills/squad-router/SKILL.md"
+    }
+  }
+}

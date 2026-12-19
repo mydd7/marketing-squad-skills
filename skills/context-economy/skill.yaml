@@ -1,0 +1,5 @@
+name: "context-economy"
+title: "Context Economy: ler só o necessário"
+description: "Economia de contexto em qualquer tarefa: ler só o necessário, metadado antes do corpo, diff em vez de arquivo inteiro, reutilizar evidência e não repetir contexto. Use sempre, antes de ler, editar, delegar ou relatar, e quando a conversa ou os arquivos forem grandes."
+category: "Work and knowledge"
+include_in_prompt: false

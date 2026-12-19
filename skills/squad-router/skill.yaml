@@ -1,0 +1,5 @@
+name: "squad-router"
+title: "Squad Router: o gerente do time"
+description: "Gerente do Marketing Squad: lê metadados, escolhe pelo nome as skills de marketing e economia que servem à tarefa, coordena a entrega com antecipação e aprovação humana e mantém o markdown de estado .squad sempre atualizado. Use no início de qualquer tarefa de marketing, ao retomar um projeto, ao trocar de conversa ou agente e quando não estiver claro qual skill usar."
+category: "Work and knowledge"
+include_in_prompt: false
