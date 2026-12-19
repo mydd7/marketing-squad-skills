@@ -1,0 +1,5 @@
+name: "atendimento-cliente"
+title: "Atendimento e sucesso do cliente"
+description: "Monta banco de respostas por situação, perguntas frequentes, boas-vindas de cliente novo, roteiro para reclamação e reembolso, acompanhamento e sinais de risco de cancelamento. Use quando a pessoa falar em atendimento, resposta padrão, cliente reclamando, reembolso, boas-vindas, retenção ou cancelamento, mesmo sem pedir uma skill pelo nome. Não responde cliente sozinho sem regra aprovada. Aciona também em inglês e espanhol: customer support replies, FAQ, refund reply; atención al cliente, respuestas, reembolso."
+category: "Work and knowledge"
+include_in_prompt: false

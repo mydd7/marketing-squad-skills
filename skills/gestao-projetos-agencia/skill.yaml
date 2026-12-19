@@ -1,0 +1,5 @@
+name: "gestao-projetos-agencia"
+title: "Gestão de projeto e operação"
+description: "Transforma pedido em tarefa com responsável, prazo e critério de pronto, monta pauta e ata, calendário de entregas, checklist de publicação e registro de decisões e testes. Use quando a pessoa falar em organizar entregas, cliente pedindo tudo ao mesmo tempo, pauta de reunião, calendário de produção, aprovação ou relatório de andamento, mesmo sem pedir uma skill pelo nome. Aciona também em inglês e espanhol: agency project management, delivery calendar, approval gate; gestión de proyectos, calendario de entregas."
+category: "Work and knowledge"
+include_in_prompt: false

@@ -1,0 +1,5 @@
+name: "automacao-marketing"
+title: "Automação de marketing"
+description: "Desenha fluxo de automação de lead, e-mail, conversa e tarefa em linguagem de operação, com gatilho, condição, ação, exceção e ponto de aprovação humana. Use quando a pessoa falar em automação, fluxo automático, lead novo, aviso interno, regra do agente ou o que nunca automatizar, mesmo sem pedir uma skill pelo nome. Não liga automação externa sem conector, permissão e aprovação. Aciona também em inglês e espanhol: marketing automation, workflow, human approval, opt out; automatización, flujo, aprobación humana."
+category: "Work and knowledge"
+include_in_prompt: false

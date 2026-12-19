@@ -1,0 +1,5 @@
+name: "analytics-dados"
+title: "Analytics e dados"
+description: "Monta plano de medição com métrica, fonte e frequência, planilha de acompanhamento de campanha e conteúdo, leitura semanal separando sinal de ruído e relatório simples sem enfeitar resultado. Use quando a pessoa falar em métrica, relatório, planilha de campanha, custo por lead, taxa de conversão, leitura de números ou o que medir, mesmo sem pedir uma skill pelo nome. Nunca inventa número nem benchmark. Aciona também em inglês e espanhol: analytics, cost per lead, funnel metrics, scorecard; métricas, costo por lead, datos."
+category: "Work and knowledge"
+include_in_prompt: false
