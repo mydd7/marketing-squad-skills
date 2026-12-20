@@ -20,6 +20,7 @@ import json
 import pathlib
 import re
 import sys
+from urllib.parse import unquote
 
 ROOT = pathlib.Path(__file__).resolve().parent.parent
 SKILLS = ROOT / "skills"
@@ -90,19 +91,32 @@ def check_skill(folder):
     return problems
 
 
+def markdown_links(text):
+    fence = None
+    for line in text.splitlines():
+        marker = re.match(r"^ {0,3}(`{3,}|~{3,})(.*)$", line)
+        if marker:
+            if fence is None:
+                fence = marker.group(1)
+            elif marker.group(1).startswith(fence) and not marker.group(2).strip():
+                fence = None
+        elif fence is None:
+            yield from re.findall(r'\]\(([^)\s]+)(?:\s+"[^"]*")?\)', line)
+
+
 def check_links():
     problems = []
-    targets = [ROOT / "README.md", ROOT / "README.pt-BR.md"]
-    targets += sorted((ROOT / "docs").glob("*.md"))
-    targets += sorted(SKILLS.glob("*/SKILL.md"))
-    for path in targets:
+    targets = {p for p in ROOT.rglob("README*.md") if ".git" not in p.parts}
+    targets.update((ROOT / "docs").glob("*.md"))
+    targets.update(SKILLS.glob("*/SKILL.md"))
+    for path in sorted(targets):
         if not path.is_file():
             continue
         text = path.read_text(encoding="utf-8")
-        for link in re.findall(r"\]\(([^)]+)\)", text):
-            if link.startswith(("http://", "https://", "#", "mailto:")):
+        for link in markdown_links(text):
+            if re.match(r"^(?:[a-zA-Z][a-zA-Z0-9+.-]*:|//)", link):
                 continue
-            clean = link.split("#")[0]
+            clean = unquote(re.split(r"[?#]", link, maxsplit=1)[0])
             if not clean:
                 continue
             if not (path.parent / clean).resolve().exists():
