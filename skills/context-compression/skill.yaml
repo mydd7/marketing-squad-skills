@@ -1,0 +1,5 @@
+name: "context-compression"
+title: "Context Compression: comprimir sem perder fato"
+description: "Comprimir memória de conversa, histórico e documento longo sem perder fato crítico, com recente verbatim, resumo denso e ponteiro para a fonte. Use ao atualizar o estado .squad, resumir relatório, preparar passagem de bastão ou quando o contexto crescer demais."
+category: "Work and knowledge"
+include_in_prompt: false

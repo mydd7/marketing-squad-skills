@@ -1,0 +1,5 @@
+name: "example-on-demand"
+title: "Example on Demand: prova a um passo, custo zero até pedir"
+description: "Exemplos e testes fora do corpo dá skill, carregados só quando a tarefa pede exemplo, prova de formato ou conferência de saída. Use ao montar ou revisar skill, ao pedir exemplo testado e quando o corpo dá skill estiver pesado por causa de exemplo embutido."
+category: "Work and knowledge"
+include_in_prompt: false

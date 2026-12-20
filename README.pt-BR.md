@@ -1,3 +1,12 @@
+![Marketing Squad Skills, 13 especialistas de marketing para o seu agente de IA](assets/banner-pt.png)
+
+[![licença MIT](https://img.shields.io/badge/licen%C3%A7a-MIT-0065FF)](LICENSE)
+[![validate passing](https://github.com/varela2926/marketing-squad-skills/actions/workflows/validate.yml/badge.svg)](https://github.com/varela2926/marketing-squad-skills/actions/workflows/validate.yml)
+[![release v0.2.0](https://img.shields.io/badge/release-v0.2.0-003399)](https://github.com/varela2926/marketing-squad-skills/releases/tag/v0.2.0)
+[![skills 20](https://img.shields.io/badge/skills-20-0065FF)](#as-13-skills)
+
+[English](README.md) · **Português** · [Español](README.es.md)
+
 # Marketing Squad
 
 **Marketing Squad Skills: 13 especialistas de marketing para o seu agente de IA.**
@@ -9,8 +18,6 @@ usar, regras que sempre valem, entradas a pedir, método passo a passo,
 entregáveis e a lista do que nunca prometer.
 
 Mantido por Alexandre Varela. Licença MIT.
-
-[Read in English](README.md)
 
 ## Por que existe
 
@@ -38,17 +45,49 @@ de trabalho e precisam agir sobre o resultado com segurança.
 | [automacao-marketing](skills/automacao-marketing/SKILL.md) | Marketing automation | Trigger, condition, action and human approval |
 | [gestao-projetos-agencia](skills/gestao-projetos-agencia/SKILL.md) | Project operations | Tasks, deadlines, approvals and delivery without chaos |
 
-Cada pasta de skill contém `SKILL.md` (o método), `skill.yaml` (metadados) e
-`teste-simulado.md` (teste simulado trabalhado, com negócio fictício, mostrando
-o formato esperado da saída e as conferências aplicadas).
+Cada pasta de skill contém `SKILL.md` (o método), `skill.yaml` (metadados que
+o gerente lê) e `examples/teste-simulado.md` (teste simulado trabalhado, com
+negócio fictício, carregado só quando um exemplo é pedido).
+
+## O gerente, o núcleo de precisão e a economia de contexto
+
+A versão 0.2 soma três camadas ao time:
+
+1. **Gerente:** [squad-router](skills/squad-router/SKILL.md) lê só os
+   metadados, escolhe as skills da tarefa pelo nome, antecipa próximos passos,
+   prepara o trabalho completo para aprovação e mantém o estado do projeto em
+   markdown `.squad/`, que sobrevive entre conversas e agentes.
+2. **Núcleo de precisão:** [core/precisao.md](core/precisao.md) guarda as 7
+   regras de toda entrega em um arquivo só: aprovação humana, sem promessa de
+   resultado, número só com fonte, brief vence o padrão sem vencer a
+   segurança, sem acesso inventado, dado de terceiro mínimo e fato, hipótese
+   e opinião separados.
+3. **Economia de contexto:** `context-economy`, `context-compression` e
+   `token-economy-output`, mais as novas `context-budget`, `session-handoff`
+   e `example-on-demand`. Economia nunca corta verificação, prova, segurança
+   nem qualidade, e nunca comprime a copy do cliente.
+
+## Compatibilidade
+
+Fonte única, ponteiros finos por ferramenta. `AGENTS.md` comanda o gerente,
+`CLAUDE.md` importa para o Claude Code, `plugin.json` empacota para ChatGPT e
+Codex, e o padrão aberto Agent Skills cobre Grok, Antigravity, Copilot e
+agentes compatíveis. Instalação passo a passo por ferramenta, com o limite
+honesto de chat web sem acesso a arquivos, em
+[docs/compatibilidade.md](docs/compatibilidade.md).
 
 ## Como usar
 
-1. Copie as pastas das skills que quiser para o diretório de skills do seu agente.
-2. Peça a tarefa em palavras simples, por exemplo: "Monte meu posicionamento e um
-   plano de 30 dias. Ainda não tenho cliente nem depoimento."
-3. O agente segue o método da skill, marca hipótese onde falta prova e prepara o
-   trabalho para sua aprovação antes de qualquer envio.
+1. Instale para a sua ferramenta seguindo
+   [docs/compatibilidade.md](docs/compatibilidade.md), ou copie as pastas das
+   skills que quiser para o diretório de skills do seu agente.
+2. Comece pelo gerente: peça a tarefa em palavras simples, por exemplo:
+   "Monte meu posicionamento e um plano de 30 dias. Ainda não tenho cliente
+   nem depoimento."
+3. O gerente escolhe as skills, segue o método, marca hipótese onde falta
+   prova e prepara o trabalho para sua aprovação antes de qualquer envio. O
+   estado do projeto vive em markdown `.squad/`, com templates na skill do
+   gerente.
 
 Detalhes em [docs/como-usar.md](docs/como-usar.md).
 

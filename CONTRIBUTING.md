@@ -8,7 +8,7 @@ volume for its own sake.
 
 1. A tested example: a fictional or consented real scenario, the request, the
    output shape and the checks you applied, following the format of the
-   `teste-simulado.md` files.
+   `examples/teste-simulado.md` files.
 2. A native edition: Spanish or English written for that market, with its own
    vocabulary, channels and payment habits. Word by word translation is not a
    native edition and will be sent back for rework.
